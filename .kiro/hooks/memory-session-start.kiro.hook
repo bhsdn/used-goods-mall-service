@@ -1,0 +1,12 @@
+{
+  "name": "Memory Session Start",
+  "description": "会话开始时自动检索并注入相关记忆",
+  "version": "1",
+  "when": {
+    "type": "newSession"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "请使用 MCP Memory 工具检索与当前项目相关的记忆：\n\n1. 使用 `retrieve_memory` 查询项目相关记忆，查询词包含项目名称和最近工作\n2. 使用 `recall_memory` 查询 \"last week\" 的记忆\n3. 将检索到的记忆整理成简洁的上下文摘要，格式如下：\n\n## 🧠 相关记忆\n### 最近工作\n- [记忆内容]\n### 关键决策\n- [决策内容]\n\n如果没有找到相关记忆，简单说明即可。"
+  }
+}

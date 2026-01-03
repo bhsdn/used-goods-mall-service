@@ -1,0 +1,129 @@
+{
+  "memoryService": {
+    "endpoint": "http://127.0.0.1:8888",
+    "apiKey": "your-api-key-here",
+    "timeout": 5000,
+    "healthCheckTimeout": 3000,
+    "maxMemoriesPerSession": 8,
+    "defaultTags": [
+      "kiro",
+      "auto-generated"
+    ],
+    "recentFirstMode": true,
+    "recentMemoryRatio": 0.6,
+    "recentTimeWindow": "last week",
+    "fallbackTimeWindow": "last 2 weeks",
+    "showStorageSource": true,
+    "sourceDisplayMode": "brief"
+  },
+  "projectDetection": {
+    "gitRepository": true,
+    "packageFiles": [
+      "package.json",
+      "pyproject.toml",
+      "Cargo.toml",
+      "go.mod",
+      "pom.xml"
+    ],
+    "frameworkDetection": true,
+    "languageDetection": true,
+    "confidenceThreshold": 0.3
+  },
+  "memoryScoring": {
+    "weights": {
+      "timeDecay": 0.5,
+      "tagRelevance": 0.2,
+      "contentRelevance": 0.15,
+      "contentQuality": 0.2,
+      "conversationRelevance": 0.25
+    },
+    "minRelevanceScore": 0.4,
+    "timeDecayRate": 0.15,
+    "enableConversationContext": true
+  },
+  "contextFormatting": {
+    "includeProjectSummary": true,
+    "includeRelevanceScores": false,
+    "groupByCategory": true,
+    "maxContentLength": 500,
+    "includeTimestamps": true,
+    "truncationMode": "smart"
+  },
+  "sessionAnalysis": {
+    "extractTopics": true,
+    "extractDecisions": true,
+    "extractInsights": true,
+    "extractCodeChanges": true,
+    "extractNextSteps": true,
+    "minSessionLength": 100,
+    "minConfidence": 0.1
+  },
+  "hooks": {
+    "sessionStart": {
+      "enabled": true,
+      "timeout": 10000,
+      "maxMemories": 5,
+      "priority": "high"
+    },
+    "midConversation": {
+      "enabled": true,
+      "timeout": 8000,
+      "priority": "high"
+    },
+    "topicChange": {
+      "enabled": true,
+      "timeout": 5000,
+      "priority": "medium"
+    },
+    "sessionEnd": {
+      "enabled": true,
+      "timeout": 15000,
+      "priority": "normal"
+    },
+    "manualRecall": {
+      "enabled": true,
+      "defaultQuery": "recent work and decisions"
+    }
+  },
+  "gitAnalysis": {
+    "enabled": true,
+    "commitLookback": 14,
+    "maxCommits": 20,
+    "includeChangelog": true,
+    "maxGitMemories": 3,
+    "gitContextWeight": 1.2
+  },
+  "naturalTriggers": {
+    "enabled": true,
+    "triggerThreshold": 0.6,
+    "cooldownPeriod": 30000,
+    "maxMemoriesPerTrigger": 5
+  },
+  "patternDetector": {
+    "sensitivity": 0.7,
+    "adaptiveLearning": true,
+    "learningRate": 0.05
+  },
+  "output": {
+    "verbose": true,
+    "showMemoryDetails": false,
+    "showProjectDetails": true,
+    "showScoringDetails": false,
+    "showRecencyInfo": true,
+    "cleanMode": false,
+    "style": "balanced"
+  },
+  "contentLength": {
+    "manyMemories": 300,
+    "fewMemories": 500,
+    "veryFewMemories": 800
+  },
+  "logging": {
+    "level": "info",
+    "enableDebug": false,
+    "logToFile": false,
+    "logFilePath": "./kiro-hooks.log"
+  },
+  "_installedAt": "2025-12-16T00:11:03.769115",
+  "_version": "1.0.0"
+}

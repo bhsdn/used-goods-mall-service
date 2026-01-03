@@ -1,0 +1,15 @@
+{
+  "name": "Memory Recall Manual",
+  "description": "手动触发记忆检索 - 点击按钮召回相关记忆",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "请执行完整的记忆检索：\n\n1. **语义检索**: 使用 `retrieve_memory` 查询与当前项目相关的记忆\n   - 查询词: 项目名称 + 当前工作内容\n   - 限制: 5-8 条\n\n2. **时间检索**: 使用 `recall_memory` 查询最近的记忆\n   - 查询: \"last week\" 或 \"yesterday\"\n\n3. **标签检索**: 使用 `search_by_tag` 搜索项目相关标签\n   - 标签: [\"kiro-session\", \"项目名\"]\n\n4. 将检索结果整理成以下格式：\n\n## 🧠 记忆检索结果\n\n### 最近工作 (过去一周)\n1. [日期] - [内容摘要]\n\n### 相关决策\n- [决策内容]\n\n### 历史问题与解决方案\n- 问题: [描述]\n- 解决: [方案]\n\n---\n*共检索到 N 条相关记忆*"
+  },
+  "enabled": true,
+  "workspaceFolderName": "service",
+  "shortName": "memory-recall-manual"
+}
