@@ -1,7 +1,7 @@
 {
-  "name": "cool-admin",
+  "name": "used-goods-mall",
   "version": "8.0.0",
-  "description": "一个很酷的Ai快速开发框架",
+  "description": "二手商城的服务端",
   "private": true,
   "dependencies": {
     "@cool-midway/core": "^8.0.7",

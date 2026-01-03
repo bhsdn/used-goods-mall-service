@@ -1,4 +1,4 @@
-import { BaseEntity } from '../../base/entity/base';
+import { BaseEntity, transformerTime } from '../../base/entity/base';
 import { Column, Entity, Index } from 'typeorm';
 
 /**
@@ -34,4 +34,51 @@ export class UserInfoEntity extends BaseEntity {
 
   @Column({ comment: '介绍', type: 'text', nullable: true })
   description: string;
+
+  // ========== 二手商城扩展字段 ==========
+
+  @Column({ comment: '省', nullable: true })
+  province: string;
+
+  @Column({ comment: '市', nullable: true })
+  city: string;
+
+  @Column({ comment: '区', nullable: true })
+  district: string;
+
+  @Column({ comment: '是否实名认证', default: false })
+  isVerified: boolean;
+
+  @Column({ comment: '真实姓名', nullable: true })
+  realName: string;
+
+  @Column({ comment: '身份证号', nullable: true })
+  idCard: string;
+
+  @Column({ comment: '封禁原因', nullable: true })
+  banReason: string;
+
+  @Column({
+    comment: '封禁时间',
+    type: 'varchar',
+    nullable: true,
+    transformer: transformerTime,
+  })
+  banTime: Date;
+
+  @Column({
+    comment: '注册时间',
+    type: 'varchar',
+    nullable: true,
+    transformer: transformerTime,
+  })
+  registerTime: Date;
+
+  @Column({
+    comment: '最后登录时间',
+    type: 'varchar',
+    nullable: true,
+    transformer: transformerTime,
+  })
+  lastLoginTime: Date;
 }
